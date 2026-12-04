@@ -1,0 +1,75 @@
+---
+import feed from "../data/feed.json";
+import site from "../data/site.json";
+
+const counts = new Map<string, number>();
+for (const p of feed.posts) for (const t of p.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
+for (const m of feed.memos) for (const t of m.tags ?? []) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
+
+const months = new Map<string, number>();
+for (const p of feed.posts) {
+  const m = (p.date ?? "").slice(0, 7);
+  if (m) months.set(m, (months.get(m) ?? 0) + 1);
+}
+const archive = [...months.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 8);
+
+const updated = (feed.generated_at ?? "").slice(0, 10);
+---
+
+<aside class="rail-right">
+  {
+    tags.length > 0 && (
+      <div class="card pad">
+        <p class="rail-title">标签</p>
+        <div class="cloud">
+          {tags.map(([t, n]) => (
+            <a href={`https://noob.daze.su/tags/${encodeURIComponent(t)}/`} target="_blank" rel="noopener">
+              {t}
+              <b>{n}</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    archive.length > 0 && (
+      <div class="card pad">
+        <p class="rail-title">归档</p>
+        <div class="archive">
+          {archive.map(([m, n]) => (
+            <a href="https://noob.daze.su/archive/" target="_blank" rel="noopener">
+              <span>{m}</span>
+              <span>{n}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="card pad">
+    <p class="rail-title">友链</p>
+    <div class="friends">
+      {
+        site.friends.map((f) => (
+          <a href={f.href} target="_blank" rel="noopener">
+            {f.name}
+            <span> · {f.desc}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="card pad">
+    <p class="rail-title">站点</p>
+    <div class="status-list">
+      <div><span>博客</span><b>{feed.posts.length} 篇</b></div>
+      <div><span>碎片</span><b>{feed.memos.length} 条</b></div>
+      <div><span>数据更新</span><b>{updated || "—"}</b></div>
+    </div>
+  </div>
+</aside>

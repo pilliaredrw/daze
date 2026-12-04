@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+import site from "../data/site.json";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.title}` : site.title;
+const desc = description ?? site.subtitle;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="daze.su" href="/rss.xml" />
+    <script is:inline>
+      (() => {
+        try {
+          const forced = new URLSearchParams(location.search).get("theme");
+          const saved = forced || localStorage.getItem("daze-theme");
+          const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+          document.documentElement.dataset.theme = saved || prefers;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark">{site.avatarText}</span>
+          <span>{site.title}<small>{site.subtitle}</small></span>
+        </a>
+        <nav class="nav">
+          {
+            site.nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={
+                  item.href === path || (item.href === "/" && path === "/")
+                    ? "page"
+                    : undefined
+                }
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题">
+          半
+        </button>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {site.author}</span>
+        <span>·</span>
+        <span>{site.subtitle}</span>
+        <span style="margin-left:auto">静态生成 · Astro</span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("theme-toggle");
+      const label = () => {
+        const dark = document.documentElement.dataset.theme === "dark";
+        if (btn) btn.textContent = dark ? "日" : "夜";
+      };
+      label();
+      btn?.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("daze-theme", next);
+        label();
+      });
+    </script>
+  </body>
+</html>

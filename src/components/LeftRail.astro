@@ -1,0 +1,29 @@
+---
+import site from "../data/site.json";
+---
+
+<aside class="rail-left">
+  <div class="card profile">
+    <div class="avatar">{site.avatarText}</div>
+    <h1>{site.author}</h1>
+    <p>{site.bio}</p>
+  </div>
+
+  <nav class="card side-links">
+    {
+      site.quickLinks.map((item) => (
+        <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel="noopener">
+          {item.label}
+          <span>{item.hint}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="card pad">
+    <p class="rail-title">这个站</p>
+    <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.75">
+      博客是长文，memos 是碎片，这里只做一件事：把门收拢。
+    </p>
+  </div>
+</aside>

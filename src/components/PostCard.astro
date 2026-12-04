@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  url: string;
+  date: string;
+  summary?: string;
+  tags?: string[];
+}
+
+const { title, url, date, summary = "", tags = [] } = Astro.props;
+const day = date ? date.slice(0, 10) : "";
+const host = (() => {
+  try {
+    return new URL(url).host;
+  } catch {
+    return "";
+  }
+})();
+---
+
+<article class="card post">
+  <div class="post-meta">
+    <span>{day}</span>
+    {host && <span>· {host}</span>}
+    <span>· 长文</span>
+  </div>
+  <h3><a href={url} target="_blank" rel="noopener">{title}</a></h3>
+  {summary ? <p>{summary}</p> : <p style="color:var(--ink-3)">点标题跳过去看原文 →</p>}
+  {
+    tags.length > 0 && (
+      <div class="tags">
+        {tags.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </div>
+    )
+  }
+</article>

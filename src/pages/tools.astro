@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+
+const planned = [
+  {
+    name: "视频解析",
+    desc: "B 站 / TikTok 链接 → 直链或本地下载。需要后端，规划中。",
+    state: "规划中",
+  },
+  {
+    name: "图片压缩",
+    desc: "纯前端 WASM，选图 → 压到指定体积 → 下载，不上传服务器。",
+    state: "规划中",
+  },
+  {
+    name: "文本小工具",
+    desc: "字数统计、JSON 格式化、时间戳互转，浏览器本地完成。",
+    state: "规划中",
+  },
+];
+---
+
+<Base title="工具">
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="page-head">
+          <h1>工具</h1>
+          <p>纯前端的小工具不需要后端；要抓站、要鉴权的才放到服务器。</p>
+        </div>
+
+        <div class="feed">
+          {
+            planned.map((t) => (
+              <article class="card pad" style="display:flex;gap:14px;align-items:flex-start">
+                <div style="flex:1">
+                  <h3 style="margin:0 0 6px;font-size:16px">{t.name}</h3>
+                  <p style="margin:0;color:var(--ink-2);font-size:14px">{t.desc}</p>
+                </div>
+                <span class="tag">{t.state}</span>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

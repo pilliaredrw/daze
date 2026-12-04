@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+---
+
+<Base title="画廊">
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="page-head">
+          <h1>画廊</h1>
+          <p>图都放在 pic.daze.su，这里是入口。</p>
+        </div>
+
+        <div class="card empty">
+          <h3>图床还没上线</h3>
+          <p>
+            规划：图片上传走 SSH 密钥，自动转 webp，服务器公网只读；
+            原图与缩略图分开存，页面按年份分组。
+          </p>
+          <p style="margin-top:14px">
+            <a href="https://pic.daze.su" target="_blank" rel="noopener">pic.daze.su →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

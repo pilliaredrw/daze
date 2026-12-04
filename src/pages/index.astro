@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+import RightRail from "../components/RightRail.astro";
+import PostCard from "../components/PostCard.astro";
+import MemoCard from "../components/MemoCard.astro";
+import feed from "../data/feed.json";
+import site from "../data/site.json";
+
+const posts = (feed.posts ?? []).slice(0, 8);
+const memos = (feed.memos ?? []).slice(0, 8);
+---
+
+<Base>
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="notice">{site.notice}</div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>最新博文</h2>
+            <a class="more" href="https://noob.daze.su" target="_blank" rel="noopener">全部 →</a>
+          </div>
+          <div class="feed">
+            {posts.map((p) => <PostCard {...p} />)}
+            {posts.length === 0 && <div class="card empty"><h3>还没有数据</h3><p>跑一次 npm run fetch 就有了。</p></div>}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>最近碎片</h2>
+            <span class="more">来自 memos</span>
+          </div>
+          <div class="memos">
+            {memos.map((m) => <MemoCard {...m} />)}
+            {memos.length === 0 && <div class="card empty"><h3>还没有碎片</h3><p>memos 里是空的，或者没读取到库。</p></div>}
+          </div>
+        </section>
+      </div>
+
+      <RightRail />
+    </div>
+  </main>
+</Base>

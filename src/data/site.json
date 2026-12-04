@@ -1,0 +1,27 @@
+{
+  "title": "daze.su",
+  "subtitle": "把零散的东西收进同一个门口",
+  "author": "marisa",
+  "bio": "写点字，画点画，偶尔折腾服务器。",
+  "avatarText": "d",
+  "notice": "从 memos 里整理出来的六篇旧笔记已经发上博客，右侧友链可直达。",
+  "nav": [
+    { "label": "首页", "href": "/" },
+    { "label": "博客", "href": "https://noob.daze.su" },
+    { "label": "画廊", "href": "/gallery" },
+    { "label": "资源", "href": "/files" },
+    { "label": "工具", "href": "/tools" },
+    { "label": "关于", "href": "/about" }
+  ],
+  "quickLinks": [
+    { "label": "博客 / noob", "href": "https://noob.daze.su", "hint": "长文" },
+    { "label": "图床 / pic", "href": "https://pic.daze.su", "hint": "待上线" },
+    { "label": "资源 / files", "href": "/files", "hint": "待上线" },
+    { "label": "探针 / monitor", "href": "https://demo.daze.su", "hint": "在线" }
+  ],
+  "friends": [
+    { "name": "noob.daze.su", "href": "https://noob.daze.su", "desc": "博客本体" },
+    { "name": "demo.daze.su", "href": "https://demo.daze.su", "desc": "Edge Monitor 演示" },
+    { "name": "memos", "href": "http://127.0.0.1:5230", "desc": "本地碎片" }
+  ]
+}

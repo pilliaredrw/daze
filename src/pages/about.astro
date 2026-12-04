@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+import RightRail from "../components/RightRail.astro";
+import site from "../data/site.json";
+import feed from "../data/feed.json";
+---
+
+<Base title="关于">
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="page-head">
+          <h1>关于这个站</h1>
+          <p>{site.subtitle}</p>
+        </div>
+
+        <article class="card prose">
+          <p>
+            以前东西是散的：博客挂在 Vercel，碎碎念躺在 memos，图片想发又没地方放。
+            这里不生产内容，只做一件事——把入口收拢，让你不用记五个地址。
+          </p>
+
+          <h2>三条线</h2>
+          <table>
+            <thead>
+              <tr><th>线</th><th>放在哪</th><th>怎么进来</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>长文</td><td>noob.daze.su</td><td>构建时拉 RSS</td></tr>
+              <tr><td>碎片</td><td>本机 memos</td><td>构建时读 SQLite</td></tr>
+              <tr><td>图</td><td>pic.daze.su</td><td>上传脚本写索引（规划中）</td></tr>
+            </tbody>
+          </table>
+
+          <h2>怎么更新</h2>
+          <p>
+            写完博客或发完 memos，本地跑 <code>npm run fetch</code> 再 <code>npm run build</code>，
+            把 <code>dist/</code> 同步到服务器即可。整站是静态的，服务器上没有任何常驻进程。
+          </p>
+
+          <h2>数据</h2>
+          <p>
+            当前收录 {feed.posts.length} 篇博文、{feed.memos.length} 条公开碎片；
+            数据快照时间 {feed.generated_at.slice(0, 10)}。
+          </p>
+
+          <h2>技术</h2>
+          <ul>
+            <li>Astro 静态生成，零前端框架</li>
+            <li>原生 CSS 变量，明暗两套色</li>
+            <li>聚合脚本只用 Python 标准库</li>
+            <li>服务器：Ubuntu 24.04 + Caddy</li>
+          </ul>
+        </article>
+      </div>
+
+      <RightRail />
+    </div>
+  </main>
+</Base>

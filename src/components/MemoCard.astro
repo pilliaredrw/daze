@@ -1,0 +1,24 @@
+---
+interface Props {
+  date: string;
+  text: string;
+  tags?: string[];
+}
+
+const { date, text, tags = [] } = Astro.props;
+const day = date ? date.slice(0, 10) : "";
+---
+
+<article class="card memo">
+  <time datetime={date}>{day}</time>
+  <p>{text}</p>
+  {
+    tags.length > 0 && (
+      <div class="tags">
+        {tags.map((t) => (
+          <span class="tag">{t}</span>
+        ))}
+      </div>
+    )
+  }
+</article>

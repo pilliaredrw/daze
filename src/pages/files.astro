@@ -1,0 +1,132 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+---
+
+<Base title="资源">
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="page-head">
+          <h1>资源</h1>
+          <p>自己整理的文件：书、工具、素材。下载公开，上传只走 SSH 密钥。</p>
+        </div>
+
+        <div class="card pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input
+            id="q"
+            type="search"
+            placeholder="搜文件名或简介…"
+            style="flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"
+          />
+          <select
+            id="cat"
+            style="padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)"
+          >
+            <option value="">全部</option>
+          </select>
+        </div>
+
+        <div class="card" style="margin-top:14px;overflow:hidden">
+          <div id="list"></div>
+        </div>
+
+        <p style="font-size:12px;color:var(--ink-3);margin-top:10px">
+          数据来自服务器 /srv/files/manifest.json；本地开发时没有该文件，会显示空态。
+        </p>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const list = document.getElementById("list");
+  const input = document.getElementById("q");
+  const catSelect = document.getElementById("cat");
+  let items = [];
+
+  const human = (n) => {
+    const u = ["B", "KB", "MB", "GB", "TB"];
+    let i = 0;
+    while (n >= 1024 && i < u.length - 1) {
+      n /= 1024;
+      i++;
+    }
+    return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${u[i]}`;
+  };
+
+  const empty = (msg) => {
+    list.innerHTML = `<div class="empty"><h3>暂时是空的</h3><p>${msg}</p></div>`;
+  };
+
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    const cat = catSelect.value;
+    const rows = items.filter(
+      (it) =>
+        (!cat || it.category === cat) &&
+        (!q || `${it.name} ${it.desc ?? ""}`.toLowerCase().includes(q)),
+    );
+    if (!rows.length) {
+      empty(items.length ? "没有匹配的条目。" : "还没上传任何文件。");
+      return;
+    }
+    list.innerHTML = `
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="text-align:left;color:var(--ink-3);font-size:12px">
+          <th style="padding:10px 14px;font-weight:500">文件</th>
+          <th style="padding:10px 14px;font-weight:500">分类</th>
+          <th style="padding:10px 14px;font-weight:500">大小</th>
+          <th style="padding:10px 14px;font-weight:500">时间</th>
+        </tr></thead>
+        <tbody>
+          ${rows
+            .map(
+              (it) => `
+            <tr style="border-top:1px solid var(--line)">
+              <td style="padding:10px 14px">
+                <a href="${it.url}" target="_blank" rel="noopener">${it.name}</a>
+                ${it.desc ? `<div style="font-size:12px;color:var(--ink-3)">${it.desc}</div>` : ""}
+              </td>
+              <td style="padding:10px 14px;color:var(--ink-2)">${it.category ?? "-"}</td>
+              <td style="padding:10px 14px;color:var(--ink-2);white-space:nowrap">${human(it.size ?? 0)}</td>
+              <td style="padding:10px 14px;color:var(--ink-3);white-space:nowrap">${(it.date ?? "").slice(0, 10)}</td>
+            </tr>`,
+            )
+            .join("")}
+        </tbody>
+      </table>`;
+  };
+
+  const boot = async () => {
+    try {
+      const res = await fetch("/f/manifest.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      items = Array.isArray(data.items) ? data.items : [];
+      const cats = [...new Set(items.map((i) => i.category).filter(Boolean))];
+      for (const c of cats) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      }
+      if (data.generated_at) {
+        const note = document.createElement("p");
+        note.style.cssText = "font-size:12px;color:var(--ink-3);padding:0 14px 10px";
+        note.textContent = `清单更新于 ${data.generated_at.slice(0, 10)} · 共 ${items.length} 个文件`;
+        list.prepend(note);
+      }
+    } catch {
+      empty("还没上传任何文件。等服务器上有了 manifest.json，这里会自动出现清单。");
+      items = [];
+    }
+    render();
+  };
+
+  input?.addEventListener("input", render);
+  catSelect?.addEventListener("change", render);
+  boot();
+</script>

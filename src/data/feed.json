@@ -1,0 +1,815 @@
+{
+ "generated_at": "2026-12-04T10:23:12+00:00",
+ "sources": {
+  "blog": "https://noob.daze.su/rss.xml",
+  "memos": "C:\\Users\\marisad\\Desktop\\myblog\\memos\\data\\memos_prod.db"
+ },
+ "errors": [],
+ "posts": [
+  {
+   "title": "CachyOS 桌面收拾：包管理、GRUB 主题与终端",
+   "url": "https://noob.daze.su/posts/cachyos%E6%A1%8C%E9%9D%A2%E6%94%B6%E6%8B%BE/",
+   "date": "2026-12-03T16:00:00+00:00",
+   "summary": "从 Debian 搬到 CachyOS 之后，我把散落在备忘录里的十几条笔记整理成一篇：pacman/paru 的层级、Deb-Arch 对照、GRUB 与 Plymouth 主题迁移、Starship 替换 p10k，以及几个只有 Arch 系才会遇到的小坑。",
+   "tags": []
+  },
+  {
+   "title": "Linux 三个小坑：history 消失、80 端口和 nginx server 块",
+   "url": "https://noob.daze.su/posts/linux%E4%B8%89%E4%B8%AA%E5%B0%8F%E5%9D%91/",
+   "date": "2026-12-03T16:00:00+00:00",
+   "summary": "三个各花了几分钟才想明白的 Linux 小问题，记下来免得下次再查：zsh history 突然不记录、非 root 起 dev server 报 EACCES、以及 nginx 的 server 块为什么不能合并。",
+   "tags": []
+  },
+  {
+   "title": "Windows 备忘：包管理三兄弟、SMB 直连和几个该关的提示",
+   "url": "https://noob.daze.su/posts/windows%E5%A4%87%E5%BF%98%E4%B8%8E%E5%8C%85%E7%AE%A1%E7%90%86/",
+   "date": "2026-12-03T16:00:00+00:00",
+   "summary": "几件每次都重新查一遍的 Windows 小事：choco/scoop/winget 到底该留哪个、两台电脑一根网线直连 SMB、忘了本地账户密码的三种救法，以及 8.3 短文件名为什么还在。",
+   "tags": []
+  },
+  {
+   "title": "git worktree 与一把常用的 Git 命令",
+   "url": "https://noob.daze.su/posts/git-worktree%E4%B8%8E%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5/",
+   "date": "2026-12-03T16:00:00+00:00",
+   "summary": "同一个仓库同时开几个工作目录、不用 stash 也不用重新 clone；顺手把常用的 Git 命令按「起步/日常/分支/远程/后悔药」整理成一页速查。",
+   "tags": []
+  },
+  {
+   "title": "Windows 11 母盘封装: Sysprep 与 Dism++",
+   "url": "https://noob.daze.su/posts/windows11%E6%AF%8D%E7%9B%98%E5%B0%81%E8%A3%85/",
+   "date": "2026-12-02T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "Windows 11 虚拟机安装排错记录",
+   "url": "https://noob.daze.su/posts/windows11%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%AE%89%E8%A3%85%E6%8E%92%E9%94%99%E8%AE%B0%E5%BD%95/",
+   "date": "2026-12-02T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "Git 历史整理记录",
+   "url": "https://noob.daze.su/posts/git%E5%8E%86%E5%8F%B2%E6%95%B4%E7%90%86%E8%AE%B0%E5%BD%95/",
+   "date": "2026-03-31T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "Hyprland 桌面项目中文化实践",
+   "url": "https://noob.daze.su/posts/hyprland%E6%A1%8C%E9%9D%A2%E9%A1%B9%E7%9B%AE%E4%B8%AD%E6%96%87%E5%8C%96%E5%AE%9E%E8%B7%B5/",
+   "date": "2026-03-04T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "Hyprland 桌面配置",
+   "url": "https://noob.daze.su/posts/hyprland%E6%A1%8C%E9%9D%A2%E9%85%8D%E7%BD%AE/",
+   "date": "2026-02-25T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "记录写一个探机全过程",
+   "url": "https://noob.daze.su/posts/%E8%AE%B0%E5%BD%95%E5%86%99%E4%B8%80%E4%B8%AA%E6%8E%A2%E6%9C%BA%E5%85%A8%E8%BF%87%E7%A8%8B/",
+   "date": "2026-01-04T16:00:00+00:00",
+   "summary": "一次开发全过程的流水账",
+   "tags": []
+  },
+  {
+   "title": "旧 SSD 搬新机：GRUB 与驱动排障记录",
+   "url": "https://noob.daze.su/posts/%E6%97%A7ssd%E6%90%AC%E6%96%B0%E6%9C%BA-%E4%BF%AE%E5%A4%8D%E8%BF%87%E7%A8%8B/",
+   "date": "2025-03-20T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "笔记本选购验机",
+   "url": "https://noob.daze.su/posts/%E7%AC%94%E8%AE%B0%E6%9C%AC%E9%80%89%E8%B4%AD%E9%AA%8C%E6%9C%BA/",
+   "date": "2025-03-17T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "VPS笔记",
+   "url": "https://noob.daze.su/posts/vps%E7%AC%94%E8%AE%B0/",
+   "date": "2025-01-25T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "买域名小笔记",
+   "url": "https://noob.daze.su/posts/%E4%B9%B0%E5%9F%9F%E5%90%8D%E5%B0%8F%E7%AC%94%E8%AE%B0/",
+   "date": "2025-01-21T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "网上配镜之验光常识",
+   "url": "https://noob.daze.su/posts/%E7%BD%91%E4%B8%8A%E9%85%8D%E9%95%9C%E4%B9%8B%E9%AA%8C%E5%85%89%E5%B8%B8%E8%AF%86/",
+   "date": "2025-01-17T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "记录一次重装过程",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/win11%E8%A3%85%E6%9C%BA%E7%AC%94%E8%AE%B0/",
+   "date": "2025-01-07T09:48:20+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "RNN, LSTM 和 GRU 的区别和联系(1)",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/rnn-lstm-%E5%92%8C-gru-%E7%9A%84%E5%8C%BA%E5%88%AB%E5%92%8C%E8%81%94%E7%B3%BB/",
+   "date": "2024-12-30T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "NLLoss 和 CrossEntropyLoss 的区别(2)",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/nlloss-%E5%92%8C-crossentropyloss-%E7%9A%84%E5%8C%BA%E5%88%AB/",
+   "date": "2024-12-30T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "btrfs 笔记：写时复制、快照和空间到底去哪了",
+   "url": "https://noob.daze.su/posts/btrfs%E7%AC%94%E8%AE%B0/",
+   "date": "2024-12-30T16:00:00+00:00",
+   "summary": "btrfs 的几个核心概念, 以及磁盘满了之后该从哪儿开始查.",
+   "tags": []
+  },
+  {
+   "title": "Android root 的三层: Bootloader、Magisk / KernelSU 和 LSPosed",
+   "url": "https://noob.daze.su/posts/androidroot%E7%9A%84%E4%B8%89%E5%B1%82/",
+   "date": "2024-12-28T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "ai笔记-Cockpit",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/cockpit%E5%B7%A5%E5%85%B7/",
+   "date": "2024-12-26T07:53:05+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "ai笔记-kde卡顿分析",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/kde%E5%8D%A1%E9%A1%BF%E5%88%86%E6%9E%90/",
+   "date": "2024-12-26T02:09:36+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "串的存储方式",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E4%B8%B2%E7%9A%84%E5%AD%98%E5%82%A8/",
+   "date": "2024-10-28T13:38:31+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "assert用法",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/assert%E7%94%A8%E6%B3%95/",
+   "date": "2024-10-27T11:45:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "在linux创建开机启动项",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E5%9C%A8linux%E5%88%9B%E5%BB%BA%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8%E9%A1%B9/",
+   "date": "2024-10-27T04:28:57+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "记录一次使用C语言过程中遇到的指针现象",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E8%AE%B0%E5%BD%95%E4%B8%80%E6%AC%A1%E4%BD%BF%E7%94%A8c%E8%AF%AD%E8%A8%80%E8%BF%87%E7%A8%8B%E4%B8%AD%E9%81%87%E5%88%B0%E7%9A%84%E6%8C%87%E9%92%88%E7%8E%B0%E8%B1%A1/",
+   "date": "2024-10-26T07:13:33+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "实现一个深度优先遍历算法",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86%E7%AE%97%E6%B3%95/",
+   "date": "2024-10-24T08:48:32+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "完全二叉树性质",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E5%AE%8C%E5%85%A8%E4%BA%8C%E5%8F%89%E6%A0%91%E6%80%A7%E8%B4%A8/",
+   "date": "2024-10-24T08:47:43+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "实现一个广度优先遍历",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86/",
+   "date": "2024-10-24T08:46:02+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "为debian12安装N卡驱动避坑笔记",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E4%B8%BAdebian12%E5%AE%89%E8%A3%85n%E5%8D%A1%E9%A9%B1%E5%8A%A8%E9%81%BF%E5%9D%91%E7%AC%94%E8%AE%B0/",
+   "date": "2024-08-25T16:20:23+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "为 Debian 12 装 N 卡驱动避坑笔记",
+   "url": "https://noob.daze.su/posts/%E4%B8%BAdebian12%E8%A3%85n%E5%8D%A1%E9%A9%B1%E5%8A%A8%E9%81%BF%E5%9D%91%E7%AC%94%E8%AE%B0/",
+   "date": "2024-08-25T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "VMware Tools 不工作",
+   "url": "https://noob.daze.su/posts/vmwaretools%E4%B8%8D%E5%B7%A5%E4%BD%9C/",
+   "date": "2024-07-08T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "C 语言的函数指针",
+   "url": "https://noob.daze.su/posts/c%E8%AF%AD%E8%A8%80%E7%9A%84%E5%87%BD%E6%95%B0%E6%8C%87%E9%92%88/",
+   "date": "2024-06-04T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "C 语言的 NULL 到底是什么",
+   "url": "https://noob.daze.su/posts/c%E8%AF%AD%E8%A8%80%E7%9A%84null%E6%98%AF%E4%BB%80%E4%B9%88/",
+   "date": "2024-06-03T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "从 802.3 帧反向认识 IEEE 802 协议族",
+   "url": "https://noob.daze.su/posts/802%E5%8D%8F%E8%AE%AE%E6%97%8F/",
+   "date": "2024-05-24T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "修改虚拟内存分页存储位置",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/%E4%BF%AE%E6%94%B9%E8%99%9A%E6%8B%9F%E5%86%85%E5%AD%98%E5%88%86%E9%A1%B5%E5%AD%98%E5%82%A8%E4%BD%8D%E7%BD%AE/",
+   "date": "2024-04-25T06:46:49+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "修改虚拟内存分页存储位置",
+   "url": "https://noob.daze.su/posts/%E4%BF%AE%E6%94%B9%E8%99%9A%E6%8B%9F%E5%86%85%E5%AD%98%E5%88%86%E9%A1%B5%E5%AD%98%E5%82%A8%E4%BD%8D%E7%BD%AE/",
+   "date": "2024-04-24T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  },
+  {
+   "title": "Hello World",
+   "url": "https://noob.daze.su/posts/hexo%E5%BD%92%E6%A1%A3/hello-world/",
+   "date": "2024-04-20T16:00:00+00:00",
+   "summary": "",
+   "tags": []
+  }
+ ],
+ "memos": [
+  {
+   "date": "2026-02-08T02:49:55+00:00",
+   "text": "有时候 vscode 会抽风，让你合并云端设置和本地设置。然后可能会一不小心清除全部本地记录。使用 Settings Sync: Show Synced Data 来从云端恢复。 vscode",
+   "tags": [
+    "vscode"
+   ]
+  },
+  {
+   "date": "2026-02-06T01:56:25+00:00",
+   "text": "在 Cahcy 无法打开 WPS 的 Excel. 搜了搜是需要这样。 parasail 2025年8月21日 我也遇到了，我看了aur包的评论，在wps设置里把窗口管理模式改为多组件模式好像就可以了 See Night 2025年8月21日 解决了，是 WPS 自己的锅。AUR 中找到了解决办法。 如果从Dolphin无法用WPS打开PDF等文件，启动器中无法启动WPS文档、WPS表格等，可能是WPS默认的整合模式导致的，可以进入WP",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "CachyOS",
+    "office"
+   ]
+  },
+  {
+   "date": "2026-02-05T03:41:37+00:00",
+   "text": "为 kitty 配置初始化。参考这个😽 Soothing pastel theme for Kitty。 此外，加入两个我自己的内容，也就是把复制粘贴改成符合 CDA 标准。我实在改不了这俩。 zsh cat ~/.config/kitty/kitty.conf 导入颜色文件 include themes/frappe.conf 设置左右边距 window padding width 5 隐藏标题栏 hide window decora",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "短得像蛆",
+    "美化"
+   ]
+  },
+  {
+   "date": "2026-02-05T03:29:16+00:00",
+   "text": "现如今的各种远古快捷键标准，例如 ctrl+ins 复制，有一部分是来自远古巨头的标准，例如IBM。留一个线索 mark书单 生活常识",
+   "tags": [
+    "mark书单",
+    "生活常识"
+   ]
+  },
+  {
+   "date": "2026-02-04T09:23:18+00:00",
+   "text": "IP质量检测脚本 - IP Quality Check Script 玩电脑 Linux 短得像蛆 唧唧 mark工具",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "短得像蛆",
+    "唧唧"
+   ]
+  },
+  {
+   "date": "2026-02-04T08:26:53+00:00",
+   "text": "自动装机工具 Ansible 还记得我刚才给你写的那个 PowerShell 脚本吗？那个脚本实现了“自动化装机”。 Ansible 就是把那个脚本的能力放大 100 倍、1000 倍，并且让它变得更有组织、更安全的工具。 如果说你刚才在虚拟机里跑脚本是 “单兵作战” （一个个去修电脑），那么 Ansible 就是 “指挥官” （坐在指挥室里，一声令下，几百台服务器自动排队变身）。 它是目前运维圈最火的 配置管理工具 。 --- 1. ",
+   "tags": [
+    "玩电脑",
+    "mark工具",
+    "Windows"
+   ]
+  },
+  {
+   "date": "2026-02-04T08:18:50+00:00",
+   "text": "Windows 包管理工具分类 它们三个的出现就像是一部 “Windows 软件管理进化史” 。 简单来说： 它们是为了解决不同历史时期的痛点而诞生的。 为了让你一眼看懂，我用 “装修房子” 来打个比方。 --- 1. 为什么会有这么多？（历史包袱） Chocolatey (2011年 社区) ： 背景 ：当时 Windows 上没有任何自动安装工具。Linux 用户嘲笑 Windows 用户装个 Chrome 还要“打开 IE - 搜",
+   "tags": [
+    "ai笔记",
+    "生活常识",
+    "Windows"
+   ]
+  },
+  {
+   "date": "2026-02-04T07:32:50+00:00",
+   "text": "一个教程仓库，可以用来无脑跟着弄 linux 桌面 2026最适合新手的ArchLinux教程 玩电脑 Linux 短得像蛆 mark邪撇子",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "短得像蛆",
+    "mark邪撇子"
+   ]
+  },
+  {
+   "date": "2026-02-04T07:29:03+00:00",
+   "text": "在 CachyOS 使用 Starship 代替 Zsh 的 p10k 主题 如图所示，之前 Zsh 装的 p10k 主题每当缩放窗口，就会开始这样像下雨一样把终端提示符撒的到处都是。朋友介绍才知道有一个东西叫 Starship 的东西。试了一下的确好使。然而，在 CachyOS 安装需要注意一些地方： 1. 首先，在 CachyOS 上自带的 Zsh 有一个大坑，它的 p10k 主题是写死在 /usr/share/cachyos-zs",
+   "tags": [
+    "Linux",
+    "玩电脑",
+    "速查",
+    "CachyOS"
+   ]
+  },
+  {
+   "date": "2026-02-03T05:43:33+00:00",
+   "text": "迁移 Grub 主题配置 1. 备份 GRUB 主题 主题文件位置： 通常在 /boot/grub/themes/ 下。 操作：把这个目录下的你喜欢的主题文件夹（比如 /boot/grub/themes/MyCoolTheme ）整个复制走。 2. 备份 Plymouth (开机动画) 主题 主题文件位置： 标准位置是 /usr/share/plymouth/themes/ 。 操作：找到你当前用的主题文件夹（比如 /usr/share",
+   "tags": [
+    "Linux",
+    "Debian",
+    "CachyOS",
+    "玩电脑"
+   ]
+  },
+  {
+   "date": "2026-02-03T03:29:49+00:00",
+   "text": "这是一份 Arch/CachyOS 包管理系统的逻辑层级整理。 一、 核心工具 (管理层) | 工具 | 属性 | 作用范围 | 权限 | 说明 | | --- | --- | --- | --- | --- | | pacman | 官方包管理器 | 仅官方仓库 (二进制) | 需手动 sudo | 系统基石，只管安装现成的包。不能搜/装 AUR。 | | paru | AUR 助手 (Wrapper) | 官方仓库 + AUR | ",
+   "tags": [
+    "ai笔记",
+    "Linux",
+    "玩电脑",
+    "CachyOS"
+   ]
+  },
+  {
+   "date": "2026-02-03T03:20:05+00:00",
+   "text": "Deb-Arch 包管理对照表 | 动作 | Debian (apt) | CachyOS (pacman) | | --- | --- | --- | | 更新系统 | apt update && apt upgrade | pacman -Syu (最常用) | | 安装软件 | apt install <包名 | pacman -S <包名 | | 卸载软件 | apt remove <包名 | pacman -Rs <包名 (卸",
+   "tags": [
+    "玩电脑",
+    "ai笔记",
+    "Linux",
+    "速查"
+   ]
+  },
+  {
+   "date": "2026-02-03T02:34:03+00:00",
+   "text": "解决“Windows本地账户密码遗忘且锁定”问题的操作总结： 1. 命令行强制重置（在现有可用账号下操作） 操作 ：以管理员身份运行CMD或PowerShell，执行 net user 目标用户名 新密码 。 作用 ：利用管理员权限直接覆盖目标账户的密码，通常会连带解除“锁定”状态。 2. PE工具修改SAM（进入PE系统操作） 操作 ：运行NTPWEdit工具，打开 C:\\Windows\\System32\\config\\SAM 文件，",
+   "tags": [
+    "ai笔记",
+    "速查",
+    "玩电脑",
+    "生活常识"
+   ]
+  },
+  {
+   "date": "2026-02-03T02:31:39+00:00",
+   "text": "最近用到的一些 PS 快捷键： 1. 快捷键 Ctrl + D (Mac: Cmd + D ) ： 取消选区 。确保调整层建立时没有被限定在特定区域，而是作用于全图。 D ： 重置颜色 。将前景色/背景色恢复为默认的黑/白。 X ： 切换颜色 。快速交换前景色和背景色。 G ： 渐变工具 。用于在蒙版上拉出平滑过渡效果(也是油漆桶)。 Alt + Click / Ctrl + Alt + G (在图层间) ：创建针对且仅针对下一层的 剪",
+   "tags": [
+    "Photoshop",
+    "玩电脑",
+    "生活常识",
+    "ai笔记"
+   ]
+  },
+  {
+   "date": "2026-02-03T02:07:54+00:00",
+   "text": "一、 起步 (Setup) | 命令 | 说明 | | --- | --- | | git config --global user.name \"你的名字\" | 设置提交时的用户名 | | git config --global user.email \"你的邮箱\" | 设置提交时的邮箱 | | git init | 在当前目录新建一个仓库 | | git clone <url | 下载远程仓库到本地 | 二、 日常三板斧 (Daily)",
+   "tags": [
+    "ai笔记",
+    "git",
+    "生活常识",
+    "速查"
+   ]
+  },
+  {
+   "date": "2026-02-03T01:59:49+00:00",
+   "text": "git worktree是干什么的，我为什么感觉git的命令浩如烟海 这个感觉太正常了。Git 的命令确实多得令人发指，而且命名有时候还很晦涩（比如 rebase , cherry-pick , reflog ）。 git worktree 是一个能让你“相见恨晚”的功能。 简单来说，它的作用是： 让你同时拥有多个“工作台”，分别处理同一个项目的不同分支，而不需要重新 clone 整个项目。 1. 痛点场景：为什么要用它？ 想象你正在开",
+   "tags": [
+    "ai笔记",
+    "生活常识",
+    "git"
+   ]
+  },
+  {
+   "date": "2026-02-03T01:45:20+00:00",
+   "text": "8.3文件格式（更准确地说是 8.3文件名惯例 或 短文件名 ，Short Filename/SFN）是旧式操作系统（主要是MS-DOS和Windows 3.x）以及早期FAT文件系统中使用的一种文件命名标准。 它不是指文件内部的数据存储格式（如PDF、JPG），而是指 文件名本身的字符限制规则 。 1. 核心结构 名称分为两部分，由一个点号（ . ）分隔： 8 ：文件名的主体部分最多只能包含 8 个字符。 3 ：扩展名部分最多只能包含",
+   "tags": [
+    "ai笔记",
+    "玩电脑",
+    "生活常识",
+    "OS"
+   ]
+  },
+  {
+   "date": "2025-03-19T13:09:50+00:00",
+   "text": "当有两台电脑的时候， 有赖于现在的网卡都有自动翻转功能，我们可以直接找根网线连接两头 RJ45 口来让两台电脑直接 SMB 通信。下面是一个过程笔记。 1. 连接双方，并且为二者以太网分别设置手动地址为 192.168.1.1 和 .2，掩码 255.255.255.0。设置以太网为专用。 2. 在双方电脑 win+S 搜 启用或关闭 Windows 功能 ，开启 SMB1.0 的一系列功能，然后重启。 3. 在被读取的 B 电脑创建一",
+   "tags": [
+    "SMB",
+    "Windows"
+   ]
+  },
+  {
+   "date": "2025-03-18T14:51:17+00:00",
+   "text": "windows 几个需要关闭的安全策略： - ”打开此文件前总是提示“ - smartScreen: 设置--Windows安全中心-应用和浏览器控制-基于声誉的保护-检查应用和文件 - \"你要允许此应用对你的设备进行更改吗\" Windows",
+   "tags": [
+    "Windows"
+   ]
+  },
+  {
+   "date": "2025-03-18T14:40:34+00:00",
+   "text": "windows 为快捷方式添加开机启动， win+R运行 shell:startup , 从 shell:appsfolder 里面拖一个快捷方式过去即可。 Windows",
+   "tags": [
+    "Windows"
+   ]
+  },
+  {
+   "date": "2025-03-17T06:59:17+00:00",
+   "text": "Btrfs 是一个高级的 Linux 文件系统，比传统的 ext4 多了很多 实用功能 ，特别适合你这种 开发者+Linux双系统用户 ，这里有几个大白话的技巧，能帮你更高效地用好 Btrfs。 --- 1. 快照（Snapshots）：相当于系统的“存档点” 作用 ：可以随时创建快照，如果系统崩了， 一键回到快照时的状态 ，不需要重装系统。 适用场景 ： - 升级系统前 （ apt upgrade 之前先存档，出问题回滚） - 折腾配",
+   "tags": [
+    "btrfs",
+    "Linux"
+   ]
+  },
+  {
+   "date": "2025-03-17T03:05:09+00:00",
+   "text": "最近 debian12 的 history 失效了, 经过排查发现是 $HISTFILE 指向的 ~/.zsh history 之前因为用 root 登陆 zsh, root 权限写一次导致权限被修改为 nobody 了. 此时只需要 sudo chown <your username :users ~/.zsh history 即可 Linux Debian",
+   "tags": [
+    "Linux",
+    "Debian"
+   ]
+  },
+  {
+   "date": "2025-02-16T01:45:30+00:00",
+   "text": "在 linux 部署一个 ruoyi-vue3 的前端框架时， 发生了下面这样。 bash @:<some dir $ npm run dev ruoyi@3.8.9 dev vite error when starting dev server: Error: listen EACCES: permission denied 0.0.0.0:80 at Server.setupListenHandle [as listen2] (no",
+   "tags": [
+    "前端",
+    "Linux",
+    "nodejs"
+   ]
+  },
+  {
+   "date": "2025-02-13T14:46:11+00:00",
+   "text": "疯狂的世界",
+   "tags": []
+  },
+  {
+   "date": "2025-02-07T13:09:35+00:00",
+   "text": "8325 家里电视的儿童模式密码为了防止我忘了",
+   "tags": [
+    "家里电视的儿童模式密码为了防止我忘了"
+   ]
+  },
+  {
+   "date": "2025-02-07T13:05:20+00:00",
+   "text": "主板的几个尺寸标准 XTX：主板尺寸-- 故影响机箱尺寸 90s ：ibm：AT - BABYAT - ATX - ... 00s ：Intel：BTX（CPU 歪的那个）（非主流） 主板需要考虑的参数 每个主板对应的插槽型号确定了上面元件的型号 CPU和内存 1. CPU插槽型号 -供电 双8pin 为供电相提供电源。每8pin一组为350w。在cpu周围的多个 供电相 对CPU供电。 - cpu对内存为并行交流，因此路短，cpu和内",
+   "tags": [
+    "玩电脑"
+   ]
+  },
+  {
+   "date": "2025-02-07T13:04:05+00:00",
+   "text": "- chipgenius(U盘检测) - 卡吧工具箱 mark工具",
+   "tags": [
+    "mark工具"
+   ]
+  },
+  {
+   "date": "2025-02-07T13:01:53+00:00",
+   "text": "SSHFS allows you to mount a remote filesystem using SFTP. Most SSH servers support and enable this SFTP access by default, so SSHFS is very simple to use - there's nothing to do on the server-side. 网络 mark工具",
+   "tags": [
+    "网络",
+    "mark工具"
+   ]
+  },
+  {
+   "date": "2025-02-07T12:59:47+00:00",
+   "text": "如何通过高德地图获得经纬度 使用分享连接功能， 举例这个连接， 粘贴到浏览器就行。 在地址栏会被高德转为明文 https://surl.amap.com/6nV6yBa8cP 小撬门",
+   "tags": [
+    "小撬门"
+   ]
+  },
+  {
+   "date": "2025-02-07T12:41:09+00:00",
+   "text": "- 机身HDD：存储图片，视频，下载。。 - 移动HDD：存储不常用但需要偶尔使用的程序，例如重装工具，iso镜像，那个数据库 - 冷HDD：存储腾讯古老聊天记录，手机照片，过去的电脑内容，那个数据库的备份 画饼",
+   "tags": [
+    "画饼"
+   ]
+  },
+  {
+   "date": "2025-01-25T09:05:02+00:00",
+   "text": "vps 融合怪测试脚本 vps mark工具",
+   "tags": [
+    "vps",
+    "mark工具"
+   ]
+  },
+  {
+   "date": "2025-01-23T09:14:30+00:00",
+   "text": "今天才知道， nginx 那个 server 块是不能合并的。 唧唧 生活常识 nginx",
+   "tags": [
+    "唧唧",
+    "生活常识",
+    "nginx"
+   ]
+  },
+  {
+   "date": "2025-01-19T02:52:25+00:00",
+   "text": "Java Spring Idea",
+   "tags": [
+    "Java",
+    "Spring",
+    "Idea"
+   ]
+  },
+  {
+   "date": "2025-01-17T02:38:16+00:00",
+   "text": "npm install -g pnpm , pnpm 是一个基于 npm 的工具, 可以用来处理 npm 那个 node modules 的毛病. npm nodejs pnpm 前端 短得像蛆",
+   "tags": [
+    "npm",
+    "nodejs",
+    "pnpm",
+    "前端"
+   ]
+  },
+  {
+   "date": "2025-01-16T01:05:14+00:00",
+   "text": "挂壁人生挂壁房 生命周期",
+   "tags": [
+    "生命周期"
+   ]
+  },
+  {
+   "date": "2025-01-14T03:10:20+00:00",
+   "text": "通过 msi 安装包一路点默认，我们会在 windows 中获得一个中强度的密码和一个没有环境变量的mysql。于是把 C:\\Program Files\\MySQL\\MySQL Server X.Y\\bin 添加到环境变量，然后使用 mysql -u root -p 登录，再 ALTER USER 'root'@'localhost' IDENTIFIED BY '1'; 把密码设成1继续我的本地开发坏习惯。 mysql Windows",
+   "tags": [
+    "mysql",
+    "Windows",
+    "短得像蛆"
+   ]
+  },
+  {
+   "date": "2025-01-14T01:13:03+00:00",
+   "text": "当进入 grub 命令行模式如何启动 btrfs 系统 二编补全情况: 前段时间(当时的几天前) linux 系统的 efi 被我搞坏了, 取而代之的 win11 续航让我无法忍耐(还好现在(17/03/25)已经换了新的HP战99了, 虽然不知道咋样还没来). 于是打算修复. 首先是在 wsl2 里面尝试 chroot 进去. 实际上是可以 chroot 进去的, 但是由于 wsl2 是读取的虚拟硬件, 因此其实没有什么卵用, 无法生",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "btrfs"
+   ]
+  },
+  {
+   "date": "2025-01-13T07:27:20+00:00",
+   "text": "可以网页使用的临时ps mark工具",
+   "tags": [
+    "mark工具"
+   ]
+  },
+  {
+   "date": "2024-12-31T17:02:49+00:00",
+   "text": "新的一年，一页纸就算掀过去了。也许明年会好吧",
+   "tags": []
+  },
+  {
+   "date": "2024-12-31T08:11:25+00:00",
+   "text": "在 Linux 中，可以使用 find 命令来查找 .css 结尾的文件，并排除 node modules/ 目录。具体命令如下： bash find . -type f -name \" .css\" -not -path \"./node modules/ \" 解释： - . 表示从当前目录开始查找。 - -type f 表示查找文件（而不是目录）。 - -name \" .css\" 用来匹配以 .css 结尾的文件。 - -not -pa",
+   "tags": [
+    "生活常识",
+    "Linux",
+    "每日傻逼",
+    "ai笔记"
+   ]
+  },
+  {
+   "date": "2024-12-31T07:02:24+00:00",
+   "text": "Btrfs 文件系统与其特性介绍 AI作文 引言 Btrfs（B-Tree 文件系统）是一种先进的 Linux 文件系统，具有高度的可扩展性和灵活性。在实际使用中，Btrfs 的一些特性，如 数据和元数据分离管理 和 空间分配机制 ，可能导致一些不同于传统文件系统（如 ext4）的问题。例如，当文件系统使用空间超过一定阈值时，Btrfs 会自动转为只读模式，以防止数据损坏。本文将通过 Btrfs 超过 95% 使用空间时无法进行读写操作",
+   "tags": [
+    "ai笔记",
+    "btrfs",
+    "每日傻逼",
+    "玩电脑"
+   ]
+  },
+  {
+   "date": "2024-12-31T02:35:14+00:00",
+   "text": "AI笔记：清理和删除 Conda 虚拟环境 关键词 conda 虚拟环境 删除虚拟环境 清理缓存 env list env remove 清理conda rm -rf --- Conda 环境管理 Conda 是一个开源包管理和环境管理工具，用于跨平台的安装、管理软件包和创建虚拟环境。在使用 Conda 时，我们可能需要删除某个虚拟环境，或者清理一些不再使用的缓存文件以释放空间。 删除虚拟环境 删除某个虚拟环境的步骤如下： 1. 列出所",
+   "tags": [
+    "conda"
+   ]
+  },
+  {
+   "date": "2024-12-30T09:38:48+00:00",
+   "text": "登陆并且查询某个 域名:端口 下的sql版本(直接执行某个语句) bash mysql --host=<ip --port=<port -u root -p -e \"SELECT VERSION();\" 数据库 mysql 每日傻逼 短得像蛆",
+   "tags": [
+    "数据库",
+    "mysql",
+    "每日傻逼",
+    "短得像蛆"
+   ]
+  },
+  {
+   "date": "2024-12-30T09:18:11+00:00",
+   "text": "plasma5 在 ~/.local/share/kservices5/ServiceMenus/ 下创建 <右键名称 .desktop 可以用来自定义创建右键菜单. 例如本次我遇到了 ark 无法解压中文编码的情况(在 Windows 下的文字编码为跟随时区, 而不是统一为 UTF-8). 在这里遇到了一个工具叫 unar 可以自动识别文字编码. 如下所示. ini [Desktop Entry] Type=Service Servi",
+   "tags": [
+    "玩电脑",
+    "生活常识",
+    "Debian",
+    "Linux"
+   ]
+  },
+  {
+   "date": "2024-12-28T09:37:40+00:00",
+   "text": "Vue 的生命周期 Vue 实例的生命周期分为以下四个主要阶段： 1. 创建阶段 - beforeCreate ：实例刚创建，还未初始化数据和方法。 - created ：实例创建完成，数据和方法已可用，但 DOM 还未生成。 2. 挂载阶段 - beforeMount ：模板已编译完成，但尚未挂载到真实 DOM 上。 - mounted ：实例挂载完成，DOM 已渲染，可以与用户交互。 3. 更新阶段 - beforeUpdate ：",
+   "tags": [
+    "前端",
+    "vue2",
+    "csharp",
+    "unity"
+   ]
+  },
+  {
+   "date": "2024-12-28T07:25:25+00:00",
+   "text": "推荐 kde 桌面小组建之 EventCalendar, 比自带的不知道好了多少倍. 为了防止某一天我系统炸掉然后重装的时候茫然, 提前记录一些小工具. 玩电脑 Linux mark工具 Debian plasma5",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "mark工具",
+    "Debian"
+   ]
+  },
+  {
+   "date": "2024-12-28T07:12:24+00:00",
+   "text": "记录一下常用的日期格式 plaintext yy年 MM月dd日, ddd h:mmAP 玩电脑 生活常识 短得像蛆",
+   "tags": [
+    "玩电脑",
+    "生活常识",
+    "短得像蛆"
+   ]
+  },
+  {
+   "date": "2024-12-26T13:03:28+00:00",
+   "text": "每日傻逼之第一次知道DBeaver和navicat语法不一样然后弄一下午. 每日傻逼 数据库 mysql 生活常识",
+   "tags": [
+    "每日傻逼",
+    "数据库",
+    "mysql",
+    "生活常识"
+   ]
+  },
+  {
+   "date": "2024-12-24T00:41:51+00:00",
+   "text": "使用 grep 递归在目录下搜索文本的操作 bash sudo grep -r \"download.opensuse.org\" /etc/apt/ 玩电脑 Linux 生活常识 短得像蛆",
+   "tags": [
+    "玩电脑",
+    "Linux",
+    "生活常识",
+    "短得像蛆"
+   ]
+  },
+  {
+   "date": "2024-12-21T13:08:25+00:00",
+   "text": "分不清耳机嗡嗡响还是耳朵嗡嗡响",
+   "tags": []
+  },
+  {
+   "date": "2024-12-21T12:06:31+00:00",
+   "text": "华北的叛乱者与革命者 : 1845—1945 裴宜理 zlib链接🔗 mark书单",
+   "tags": [
+    "mark书单"
+   ]
+  },
+  {
+   "date": "2024-12-21T12:04:52+00:00",
+   "text": "被犧牲的「局部」: 淮北社會生態變遷研究(1680-1949)馬俊亞 zlib链接🔗 备注：此书链接为港版。大陆版（北京，四川的两个出版社有删节） mark书单",
+   "tags": [
+    "mark书单"
+   ]
+  },
+  {
+   "date": "2024-12-20T23:26:14+00:00",
+   "text": "Any thoughts...",
+   "tags": []
+  },
+  {
+   "date": "2024-11-14T13:54:54+00:00",
+   "text": "当你觉得你要完蛋了的时候，你应该确实已经完蛋了。（这里的“应该”是表示语气的委婉，而不包含任何关于完蛋的概率并非100%的暗示）",
+   "tags": []
+  },
+  {
+   "date": "2024-10-24T13:29:19+00:00",
+   "text": "教室关灯不怂，点个小灯先",
+   "tags": []
+  },
+  {
+   "date": "2024-10-23T11:11:10+00:00",
+   "text": "二叉树的广度优先算法-层序遍历 实现一个链队列 c typedef struct QNode { TreeNode e; struct QNode next; } QNode; // 这个为了实现链队列存取Treenode结点 typedef struct Quece { QNode f, r; int Qsize; } Quece; // 定义队列本身的结构体. 修改队列只能通过f, r指针进行. // Q构造函数 bool Init",
+   "tags": [
+    "数据结构",
+    "C语言",
+    "二叉树"
+   ]
+  },
+  {
+   "date": "2024-10-22T10:34:28+00:00",
+   "text": "完全二叉树的常用逻辑性质 在所有的记录中, 树都是从1开始编号(根结点为1, 不存在0为编号的结点). 并且除法为计算机中的整除(手算除法并且向下取整). 1. 下标为$[1, n/2]$的结点均为分支结点(出度 0), 而$[(n/2+1),n]$为叶子结点(出度=0). - 从这个结论也可以得出, 对于完全二叉树来说叶子结点和分支结点是 对半开 的. 2. 完全二叉树只存在一个度为1的结点(我称之为分界结点): - 此结点一定是 最",
+   "tags": [
+    "数据结构",
+    "二叉树"
+   ]
+  },
+  {
+   "date": "2024-10-20T00:42:33+00:00",
+   "text": "岂有此理",
+   "tags": []
+  },
+  {
+   "date": "2024-10-19T05:06:13+00:00",
+   "text": "二叉树的深度优先算法-先序中序后序 练习的提前准备 定义数据类型 c define bool int typedef struct Node { int id; struct Node l; struct Node r; } Node; 打印树的函数 让chatGPT写一个打印树形状的函数, 方便检验是否创建成功. c void printTree(Node root, int depth) { if (root == NULL) { ",
+   "tags": [
+    "C语言",
+    "数据结构",
+    "二叉树"
+   ]
+  },
+  {
+   "date": "2024-10-18T10:33:36+00:00",
+   "text": "部分m叉树笔记 在一个m叉树中, 一般会考察以下性质: 1. 已知除了叶子结点 n 0 以外的 n i , 对m叉树列以下方程组求解叶子结点个数 n 0 的值. $$ \\begin{cases} n 总 = \\sum {i=1}^{m}{in i} + 1\\\\ n 总 = \\sum {i=0}^{m}{n i} \\end{cases} $$ 2. 在树高$h=i$处, m叉树在该层理想状态最大可容纳的结点量（可以用归纳法证明，例如第一层",
+   "tags": [
+    "数据结构"
+   ]
+  },
+  {
+   "date": "2024-10-18T02:09:25+00:00",
+   "text": "感到生命在流失",
+   "tags": []
+  },
+  {
+   "date": "2024-10-17T15:58:40+00:00",
+   "text": "所谓的C泛型指针 脱离纸上的伪代码实机复习二叉树的时候遇到了一些关于泛型指针的用法问题. 我们都知道在C中有一种 void 数据类型. 其中 void 只能用于标志函数不包含返回值而不能声明变量. 而 void 类型有大用, 即所谓的泛型指针. 目前使用上的经验是可以用来暂存不同数据类型的指针变量(因为C所有数据类型的指针变量都是等长的). 在真正需要使用的时候再根据类型进行强转就可以了. 其实就是一个不关心数据类型的通用指针, 这很合",
+   "tags": [
+    "C语言"
+   ]
+  },
+  {
+   "date": "2024-10-17T15:49:22+00:00",
+   "text": "最近实验水课用到的三种python虚拟环境的区别: 1. pyenv: 用于切换全局的解释器版本 2. venv: 小项目用于管理解释器版本和包环境 3. conda: 最近用到的是miniconda, 会自动作用于全局的bash. 用起来感觉和venv差不多. 生活常识 短得像蛆 python 皮炎通红",
+   "tags": [
+    "生活常识",
+    "短得像蛆",
+    "python",
+    "皮炎通红"
+   ]
+  },
+  {
+   "date": "2024-10-17T15:02:07+00:00",
+   "text": "--- title: 修改虚拟内存分页存储位置 date: 2024-04-25 14:46:49 tags: [玩电脑, Windows] cover: https://s2.loli.net/2024/07/24/O8yfSKCUHTDoEIV.png --- 在某次重启之后发现电脑突然变得巨卡无比, 在检查了内存, 温度等都没有毛病之后发现是虚拟内存的设置出了一个小问题. 检查资源管理器 - 在此时可以发现内存和cpu占用均为正常",
+   "tags": [
+    "玩电脑",
+    "Windows"
+   ]
+  },
+  {
+   "date": "2024-10-17T14:05:51+00:00",
+   "text": "--- title: 为debian12安装N卡驱动避坑笔记 date: 2024-08-26 00:20:23 tags: [Linux, Debian, 玩电脑] cover: https://s2.loli.net/2024/08/26/kuzESBedjvZwHMf.png --- 改用linux系统后,最大的问题莫过于闭源的N卡驱动不兼容所带来的一系列问题. 然后我的桌面环境还是wayland, 更添加了一笔不稳定性. 为了别",
+   "tags": [
+    "Linux",
+    "Debian",
+    "玩电脑"
+   ]
+  }
+ ]
+}

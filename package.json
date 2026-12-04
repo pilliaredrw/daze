@@ -1,0 +1,16 @@
+{
+  "name": "daze-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "daze.su 个人门户：聚合博客与 memos 的静态站点",
+  "scripts": {
+    "fetch": "python scripts/fetch_feeds.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

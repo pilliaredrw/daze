@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import LeftRail from "../components/LeftRail.astro";
+---
+
+<Base title="留言板">
+  <main class="wrap">
+    <div class="layout">
+      <LeftRail />
+
+      <div>
+        <div class="page-head">
+          <h1>留言板</h1>
+          <p>要能发言就得有后端，暂时只留位置。</p>
+        </div>
+
+        <div class="card empty">
+          <h3>留言板还没开</h3>
+          <p>
+            规划：FastAPI + SQLite，提交走 Cloudflare Turnstile 人机校验，
+            先审后发；管理端只走 SSH 隧道，公网不暴露登录页。
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>
