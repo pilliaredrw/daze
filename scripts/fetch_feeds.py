@@ -7,7 +7,9 @@
     python scripts/fetch_feeds.py
 环境变量：
     BLOG_RSS    默认 https://noob.daze.su/rss.xml
-    MEMOS_DB    默认 ../memos/data/memos_prod.db（相对本脚本）
+    MEMOS_API   默认 https://memos.daze.su/memos.api.MemoService/ListMemos
+                （memos 已迁到香港服务器，这里走公开只读 API，匿名即可）
+    MEMOS_DB    本地兜底：默认 ../memos/data/memos_prod.db（相对本脚本）
     FEED_LIMIT  每个来源最多取多少条（默认 200）
 """
 
@@ -27,6 +29,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "data" / "feed.json"
 BLOG_RSS = os.environ.get("BLOG_RSS", "https://noob.daze.su/rss.xml")
+MEMOS_API = os.environ.get(
+    "MEMOS_API", "https://memos.daze.su/memos.api.MemoService/ListMemos"
+)
 MEMOS_DB = Path(
     os.environ.get("MEMOS_DB", ROOT.parent / "memos" / "data" / "memos_prod.db")
 )
@@ -122,6 +127,38 @@ def fetch_blog() -> list[dict]:
     return posts[:LIMIT]
 
 
+def fetch_memos_remote() -> list[dict]:
+    """memos 公开只读 API（匿名访客能看到的就是这些）。"""
+    body = json.dumps({}).encode()
+    req = urllib.request.Request(
+        MEMOS_API,
+        data=body,
+        headers={
+            "User-Agent": "daze-site-fetcher/1.0",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    memos: list[dict] = []
+    for m in data.get("memos") or []:
+        if m.get("state", "NORMAL") != "NORMAL" or m.get("visibility") != "PUBLIC":
+            continue
+        text = strip_markdown(m.get("content") or "")
+        if not text:
+            continue
+        memos.append(
+            {
+                "date": parse_date(m.get("createTime") or ""),
+                "text": text[:220],
+                "tags": [t for t in (m.get("tags") or []) if isinstance(t, str)][:4],
+            }
+        )
+    return memos[:LIMIT]
+
+
 def fetch_memos() -> list[dict]:
     uri = "file:" + str(MEMOS_DB).replace("\\", "/") + "?mode=ro"
     conn = sqlite3.connect(uri, uri=True, timeout=5)
@@ -179,17 +216,22 @@ def main() -> int:
         log(f"blog failed, keep old: {exc}")
 
     try:
-        memos = fetch_memos()
-        log(f"memos: {len(memos)} memos")
+        memos = fetch_memos_remote()
+        log(f"memos(api): {len(memos)} memos")
     except Exception as exc:  # noqa: BLE001
-        errors.append(f"memos: {exc}")
-        log(f"memos failed, keep old: {exc}")
+        log(f"memos api failed ({exc}), trying local db")
+        try:
+            memos = fetch_memos()
+            log(f"memos(db): {len(memos)} memos")
+        except Exception as exc2:  # noqa: BLE001
+            errors.append(f"memos: {exc2}")
+            log(f"memos failed, keep old: {exc2}")
 
     data = {
         "generated_at": iso(datetime.now(timezone.utc)),
         "sources": {
             "blog": BLOG_RSS,
-            "memos": str(MEMOS_DB),
+            "memos": MEMOS_API,
         },
         "errors": errors,
         "posts": posts,
