@@ -5,7 +5,7 @@
 | 来源 | 地址 | 在本站的角色 |
 | --- | --- | --- |
 | 博客 | https://noob.daze.su | 长文信息流（构建期拉 RSS） |
-| memos | 本机 memos | 碎片信息流（构建期读 SQLite） |
+| memos | memos.daze.su | 碎片信息流（构建期读公开只读 API） |
 | 图床 | https://pic.daze.su | 画廊（见 daze-pic） |
 | 资源 | https://daze.su/files | 文件清单（见 daze-drive） |
 
@@ -29,7 +29,7 @@ npm run build     # 产物在 dist/
 ## 结构
 
 ```
-scripts/fetch_feeds.py     构建期聚合：RSS + memos SQLite → src/data/feed.json
+scripts/fetch_feeds.py     构建期聚合：RSS + memos 公开 API → src/data/feed.json
 src/data/site.json         站点配置（简介、导航、友链）
 src/data/feed.json         生成物（已提交，保证无网络也能构建）
 src/pages/                 首页 / 关于 / 资源 / 画廊 / 工具 / 留言板 / rss.xml

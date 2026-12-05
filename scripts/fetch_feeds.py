@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建期聚合：博客 RSS + memos SQLite → src/data/feed.json
+"""构建期聚合：博客 RSS + memos 公开 API（本地 SQLite 兜底）→ src/data/feed.json
 
 只依赖标准库。任何一路失败都不会中断：保留上一次的结果，只在 stderr 提示。
 
